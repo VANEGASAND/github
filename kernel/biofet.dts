@@ -1,0 +1,25 @@
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            dac@47f00000 {
+                compatible = "sea,biofet-dac";
+                reg = <0 0x47f00000 0 0x1000>;
+            };
+            /* P6. Describir ahora el canal 1 con el mismo driver y su propia página. */
+            adc@47f02000 {
+                compatible = "sea,biofet-adc";
+                reg = <0 0x47f02000 0 0x1000>;
+            };
+            /* P6. Describir ahora el canal 1 con el mismo driver y su propia página. */
+            trigger@47f04000 {
+                compatible = "sea,biofet-trigger";
+                reg = <0 0x47f04000 0 0x1000>;
+            };
+        };
+    };
+};

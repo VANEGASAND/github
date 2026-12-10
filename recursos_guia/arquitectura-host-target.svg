@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="685" viewBox="0 0 760 685" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Arquitectura de la práctica BioFET</title>
+  <desc id="descripcion">En el ordenador físico x86-64, VirtualBox ejecuta Linux Mint, también x86-64. En el espacio de usuario de Mint se ejecutan los compiladores nativo y cruzado, el cliente nativo de pruebas y GDB, Bash, NumPy y el banco de instrumentación. QEMU, un proceso de Mint, emula el objetivo ARM64. Allí el cliente de campaña usa sysfs para acceder a los drivers del kernel. Los drivers intercambian consignas, disparo y lecturas con el banco. Los CSV retornan a Mint para su análisis.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0 0l8 4-8 4z" fill="#35546a"/></marker>
+    <style>
+      text {font-family: system-ui, sans-serif; fill:#183847; font-size:17px}
+      .titulo {font-size:23px; font-weight:750}
+      .sub {font-size:19px; font-weight:700}
+      .mini {font-size:15px}
+      .enlace {fill:none; stroke:#35546a; stroke-width:2; marker-end:url(#flecha)}
+      .doble {marker-start:url(#flecha)}
+      .caja {stroke:#427583; stroke-width:1.6; fill:#fff}
+      .nativo {fill:#e2f2ef; stroke:#448678; stroke-width:1.6}
+      .arm {fill:#e8effb; stroke:#557db1; stroke-width:1.6}
+      .kernel {fill:#fff0d6; stroke:#a27630; stroke-width:1.6}
+    </style>
+  </defs>
+  <rect x="7" y="7" width="746" height="671" rx="20" fill="#f3f5f7" stroke="#647887" stroke-width="2"/>
+  <text x="30" y="42" class="titulo">Ordenador físico · x86-64</text>
+  <text x="730" y="42" text-anchor="end" class="mini">VirtualBox</text>
+  <rect x="25" y="64" width="710" height="595" rx="16" fill="#fff" stroke="#417b87" stroke-width="2"/>
+  <text x="46" y="98" class="sub">Linux Mint · x86-64</text>
+  <rect x="43" y="115" width="674" height="475" rx="12" fill="#f4fbfa" stroke="#7ea8a4"/>
+  <text x="62" y="143" class="mini">Espacio de usuario de Mint</text>
+  <rect x="61" y="160" width="257" height="75" rx="8" class="nativo"/>
+  <text x="78" y="188" class="sub">CMake y compiladores</text>
+  <text x="78" y="214" class="mini">Todos se ejecutan en Mint</text>
+  <rect x="61" y="294" width="257" height="63" rx="8" class="caja"/>
+  <text x="78" y="321">Cliente nativo x86-64</text>
+  <text x="78" y="344" class="mini">Pruebas con ficheros y GDB</text>
+  <path class="enlace" d="M84 236 V289"/>
+  <text x="99" y="267" class="mini">Compilación nativa</text>
+  <text x="335" y="177" class="mini">Compilación cruzada → ARM64</text>
+  <rect x="384" y="212" width="313" height="348" rx="12" fill="#edf3fb" stroke="#6086af" stroke-width="1.7"/>
+  <text x="401" y="230" class="mini">QEMU · objetivo ARM64</text>
+  <path class="enlace" d="M319 188 H648 V248"/>
+  <rect x="400" y="253" width="280" height="86" rx="8" class="arm"/>
+  <text x="417" y="279" class="mini">Espacio de usuario ARM64</text>
+  <text x="417" y="307" class="sub">Cliente de adquisición</text>
+  <text x="417" y="327" class="mini">Ejecutable de la campaña</text>
+  <path class="enlace doble" d="M544 348 V409"/>
+  <text x="557" y="381" class="mini">sysfs</text>
+  <rect x="400" y="418" width="280" height="90" rx="8" class="kernel"/>
+  <text x="417" y="446" class="mini">Espacio de kernel ARM64</text>
+  <text x="417" y="476" class="sub">Drivers DAC, ADC y GPIO</text>
+  <rect x="61" y="382" width="257" height="61" rx="8" class="nativo"/>
+  <text x="78" y="409" class="sub">Bash y análisis Python</text>
+  <text x="78" y="430" class="mini">Campaña, CSV y calibración</text>
+  <path class="enlace" d="M399 291 H355 V403 H325"/>
+  <text x="349" y="371" text-anchor="end" class="mini">CSV</text>
+  <rect x="61" y="476" width="257" height="83" rx="8" class="caja"/>
+  <text x="78" y="505" class="sub">Banco simulado BioFET</text>
+  <text x="78" y="531" class="mini">Genera las dos lecturas ADC</text>
+  <path class="enlace doble" d="M327 497 H395"/>
+  <text x="406" y="540" class="mini">Consignas, disparo y lecturas (MMIO)</text>
+  <rect x="44" y="604" width="673" height="37" rx="8" class="kernel"/>
+  <text x="62" y="629">Espacio de kernel de Mint · x86-64</text>
+</svg>

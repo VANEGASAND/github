@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Guía del proyecto BioFET
+Exec=xdg-open /home/sea/practica_6/Guia_P6_BioFET.html
+Icon=help-browser
+Terminal=false

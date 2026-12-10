@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="624" viewBox="0 0 760 624" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Árbol de diagnóstico de Device Tree y drivers</title>
+  <desc id="descripcion">Seguid las ramas Sí desde el nodo del Device Tree activo hasta la prueba funcional. Cada rama No indica qué revisar: DTS y DTB que arranca QEMU, enumeración del dispositivo, módulo y vinculación, recursos y alta de raw, o creación del enlace en dev biofet.</desc>
+  <defs>
+    <marker id="punta" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0l7 3.5-7 3.5z" fill="#466476"/>
+    </marker>
+    <style>
+      text {font-family:"DejaVu Sans",sans-serif; fill:#17344a; font-size:17px}
+      .pregunta {font-weight:700; font-size:19px}
+      .rama {font-weight:700; font-size:16px; fill:#355b70}
+      .nodo {fill:#e9f3f5; stroke:#587e8c; stroke-width:1.5}
+      .accion {fill:#fff6e6; stroke:#ac8450; stroke-width:1.5}
+      .final {fill:#e2f2ef; stroke:#448678; stroke-width:1.5}
+      .flecha {fill:none; stroke:#466476; stroke-width:1.9; marker-end:url(#punta)}
+    </style>
+  </defs>
+  <rect x="14" y="12" rx="8" width="332" height="64" class="nodo"/>
+  <text x="31" y="39" class="pregunta">¿Está el nodo en el</text>
+  <text x="31" y="62" class="pregunta">Device Tree activo?</text>
+  <path class="flecha" d="M346 46h72"/>
+  <text x="372" y="34" class="rama">No</text>
+  <rect x="422" y="12" rx="8" width="323" height="64" class="accion"/>
+  <text x="439" y="39">Revisad DTS, compilación y</text>
+  <text x="439" y="62">DTB que arranca QEMU.</text>
+
+  <path class="flecha" d="M180 76v40"/>
+  <text x="190" y="102" class="rama">Sí</text>
+  <rect x="14" y="119" rx="8" width="332" height="64" class="nodo"/>
+  <text x="31" y="146" class="pregunta">¿Linux creó el</text>
+  <text x="31" y="169" class="pregunta">dispositivo de plataforma?</text>
+  <path class="flecha" d="M346 153h72"/>
+  <text x="372" y="141" class="rama">No</text>
+  <rect x="422" y="119" rx="8" width="323" height="64" class="accion"/>
+  <text x="439" y="146">Revisad estado y descripción</text>
+  <text x="439" y="169">del nodo y su enumeración.</text>
+
+  <path class="flecha" d="M180 183v40"/>
+  <text x="190" y="209" class="rama">Sí</text>
+  <rect x="14" y="226" rx="8" width="332" height="64" class="nodo"/>
+  <text x="31" y="253" class="pregunta">¿Está vinculado</text>
+  <text x="31" y="276" class="pregunta">al driver esperado?</text>
+  <path class="flecha" d="M346 260h72"/>
+  <text x="372" y="248" class="rama">No</text>
+  <rect x="422" y="226" rx="8" width="323" height="64" class="accion"/>
+  <text x="439" y="253">Revisad módulo y coincidencia.</text>
+  <text x="439" y="276">Consultad el registro del núcleo.</text>
+
+  <path class="flecha" d="M180 290v40"/>
+  <text x="190" y="316" class="rama">Sí</text>
+  <rect x="14" y="333" rx="8" width="332" height="64" class="nodo"/>
+  <text x="31" y="371" class="pregunta">¿Existe raw en sysfs?</text>
+  <path class="flecha" d="M346 367h72"/>
+  <text x="372" y="355" class="rama">No</text>
+  <rect x="422" y="333" rx="8" width="323" height="64" class="accion"/>
+  <text x="439" y="360">Revisad los recursos de probe()</text>
+  <text x="439" y="383">y el registro del atributo.</text>
+
+  <path class="flecha" d="M180 397v40"/>
+  <text x="190" y="423" class="rama">Sí</text>
+  <rect x="14" y="440" rx="8" width="332" height="64" class="nodo"/>
+  <text x="31" y="467" class="pregunta">¿El enlace de /dev/biofet</text>
+  <text x="31" y="490" class="pregunta">lleva a ese raw?</text>
+  <path class="flecha" d="M346 474h72"/>
+  <text x="372" y="462" class="rama">No</text>
+  <rect x="422" y="440" rx="8" width="323" height="64" class="accion"/>
+  <text x="439" y="467">Revisad la creación del enlace</text>
+  <text x="439" y="490">al arrancar y su destino.</text>
+
+  <path class="flecha" d="M180 504v40"/>
+  <text x="190" y="530" class="rama">Sí</text>
+  <rect x="14" y="547" rx="8" width="332" height="64" class="final"/>
+  <text x="31" y="574" class="pregunta">Probad cada canal. Leed y</text>
+  <text x="31" y="597" class="pregunta">escribid según corresponda.</text>
+</svg>

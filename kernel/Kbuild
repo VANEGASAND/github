@@ -1,0 +1,3 @@
+obj-m += biofet-trigger.o
+# P6. Declara el módulo de salida en C usando el nombre de biofet-dac.c.
+# P6. Declara el módulo de entrada en C usando el nombre de biofet-adc.c.

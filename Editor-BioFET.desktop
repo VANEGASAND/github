@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Editar el proyecto BioFET
+Comment=Abrir los fuentes de la práctica en VSCodium
+Exec=/opt/sea/bin/biofet-editor
+Icon=/opt/sea/editor/resources/app/resources/linux/code.png
+Terminal=false
+Categories=Development;IDE;
+StartupNotify=true
